@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson & Sophia Wedding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f0ff, #e6f7ff);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .couple-names {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2 {
+            color: #8e44ad;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 400;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #8e44ad;
+            box-shadow: 0 0 0 2px rgba(142, 68, 173, 0.2);
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .info-section h3 {
+            color: #8e44ad;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .info-section p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .couple-names {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>You're Invited!</h1>
+            <div class="couple-names">patricia & florent</div>
+            <p>Saturday, December 19th, 2026 • 8:00 PM</p>
+            <p>BAZOU, FETBA</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Guest Registration</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                    Please enter your invitation ID to access your personalized details
+                </p>
+                
+                <div id="message" class="message"></div>
+                
+                <form id="guestForm">
+                    <div class="form-group">
+                        <label for="invitation_id">Invitation ID *</label>
+                        <input type="text" id="invitation_id" name="invitation_id" required placeholder="Enter the code from your invitation">
+                    </div>
+                    
+                    <button type="submit" class="btn">Access Your Invitation</button>
+                </form>
+            </div>
+            
+            <div class="info-section">
+                <h3>Wedding Details</h3>
+                <p><strong>Date:</strong> Saturday, December 19th, 2026</p>
+                <p><strong>Time:</strong> 9:00 PM (Ceremony) • 7:30 PM (Reception)</p>
+                <p><strong>Venue:</strong> BAZOU FETBA NTANGA </p>
+                <p><strong>Dress Code:</strong> Cocktail Attire</p>
+                
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Questions? Contact us at danangearrold03@gmail.com or (+237) 123-6727</p>
+    </div>
+
+    <script>
+        document.getElementById('guestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const invitationId = document.getElementById('invitation_id').value.trim();
+            const messageDiv = document.getElementById('message');
+            
+            // Simple validation
+            if (!invitationId) {
+                showMessage('Please enter your invitation ID.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Checking...';
+            submitBtn.disabled = true;
+            
+            // In a real implementation, this would be an AJAX call to your server
+            // For demonstration, we'll simulate a database check
+            setTimeout(() => {
+                // Simulate database check
+                const validIds = ['AOO1', 'A009', 'G002', 'T001'];
+                
+                if (validIds.includes(invitationId.toUpperCase())) {
+                    showMessage('Invitation verified! Loading your details...', 'success');
+                    
+                   
+                   alert(TAKE PLACE AT TABLE 6:
+ ${invitationId}`);
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }, 1500);
+                } else {
+                    showMessage('Invalid invitation ID. Please check your invitation and try again.', 'error');
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            }, 1000);
+        });
+        
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = 'message ' + type;
+            messageDiv.style.display = 'block';
+            
+            // Scroll to message
+            messageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
